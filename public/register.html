@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>注册 - 网页登录系统</title>
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<div class="container">
+  <div class="card">
+    <h1>📝 用户注册</h1>
+    <p class="sub">创建一个新账号</p>
+
+    <div class="msg" id="msg"></div>
+
+    <form id="registerForm" autocomplete="off">
+      <div class="form-group">
+        <label for="username">👤 用户名</label>
+        <input type="text" id="username" placeholder="3-20 位字母/数字/下划线" maxlength="20" autocomplete="off">
+        <div class="hint">3-20 位，只能包含字母、数字和下划线</div>
+        <div class="err" id="usernameErr"></div>
+      </div>
+
+      <div class="form-group">
+        <label for="nickname">🏷️ 昵称</label>
+        <input type="text" id="nickname" placeholder="如何称呼你" maxlength="20" autocomplete="off">
+        <div class="err" id="nicknameErr"></div>
+      </div>
+
+      <div class="form-group">
+        <label for="password">🔒 密码</label>
+        <input type="password" id="password" placeholder="至少 6 位密码" maxlength="50" autocomplete="new-password">
+        <div class="err" id="passwordErr"></div>
+      </div>
+
+      <div class="form-group">
+        <label for="confirm">🔒 确认密码</label>
+        <input type="password" id="confirm" placeholder="再次输入密码" maxlength="50" autocomplete="new-password">
+        <div class="err" id="confirmErr"></div>
+      </div>
+
+      <button type="submit" class="btn btn-primary" data-original="注 册">注 册</button>
+    </form>
+
+    <div class="link">
+      已有账号？<a href="/login">立即登录 →</a>
+    </div>
+  </div>
+</div>
+
+<script src="/js/api.js"></script>
+<script>
+const form = document.getElementById('registerForm');
+const btn = form.querySelector('button');
+
+form.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  API.clearMsg('#msg');
+  document.querySelectorAll('.err').forEach(el => el.style.display = 'none');
+
+  const username = document.getElementById('username').value.trim();
+  const nickname = document.getElementById('nickname').value.trim();
+  const password = document.getElementById('password').value.trim();
+  const confirm = document.getElementById('confirm').value.trim();
+
+  // 前端验证
+  let hasErr = false;
+  if (!username || username.length < 3) {
+    document.getElementById('usernameErr').textContent = '用户名至少需要 3 个字符';
+    document.getElementById('usernameErr').style.display = 'block';
+    hasErr = true;
+  }
+  if (!/^[a-zA-Z0-9_]+$/.test(username)) {
+    document.getElementById('usernameErr').textContent = '用户名只能包含字母、数字和下划线';
+    document.getElementById('usernameErr').style.display = 'block';
+    hasErr = true;
+  }
+  if (!nickname) {
+    document.getElementById('nicknameErr').textContent = '请输入昵称';
+    document.getElementById('nicknameErr').style.display = 'block';
+    hasErr = true;
+  }
+  if (!password || password.length < 6) {
+    document.getElementById('passwordErr').textContent = '密码至少需要 6 个字符';
+    document.getElementById('passwordErr').style.display = 'block';
+    hasErr = true;
+  }
+  if (password !== confirm) {
+    document.getElementById('confirmErr').textContent = '两次输入的密码不一致';
+    document.getElementById('confirmErr').style.display = 'block';
+    hasErr = true;
+  }
+  if (hasErr) return;
+
+  API.setLoading(btn, true);
+  const result = await API.post('/api/register', { username, password, nickname });
+  API.setLoading(btn, false);
+
+  if (result.success) {
+    API.showMsg('#msg', 'success', result.message + ' 正在跳转...');
+    setTimeout(() => { window.location.href = '/'; }, 800);
+  } else {
+    API.showMsg('#msg', 'error', result.error);
+  }
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>仪表盘 - 网页登录系统</title>
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<div class="dash-layout">
+
+  <!-- 顶部 -->
+  <div class="dash-header">
+    <div class="welcome">👋 你好，<span id="nickname">...</span></div>
+    <button class="btn btn-danger" id="logoutBtn" data-original="退出登录" style="width:auto;padding:8px 20px;font-size:13px;">退出登录</button>
+  </div>
+
+  <!-- 统计卡片 -->
+  <div class="dash-grid">
+    <div class="stat-card">
+      <div class="stat-num" id="userCount">-</div>
+      <div class="stat-label">系统注册用户总数</div>
+    </div>
+    <div class="stat-card green">
+      <div class="stat-num" id="loginStatus">✅</div>
+      <div class="stat-label">当前登录状态</div>
+    </div>
+  </div>
+
+  <!-- 最近日志 -->
+  <div class="log-table">
+    <h3>📋 最近活动日志</h3>
+    <table>
+      <thead>
+        <tr><th>用户名</th><th>操作</th><th>IP 地址</th><th>时间</th></tr>
+      </thead>
+      <tbody id="logBody">
+        <tr><td colspan="4" style="text-align:center;color:var(--sub);">加载中...</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+</div>
+
+<script src="/js/api.js"></script>
+<script>
+async function loadDashboard() {
+  const userData = await API.get('/api/user');
+  if (!userData || userData.error) return;
+
+  document.getElementById('nickname').textContent = userData.user.nickname;
+  document.getElementById('loginStatus').textContent = '在线';
+  document.getElementById('loginStatus').style.color = '#10b981';
+
+  const stats = await API.get('/api/stats');
+  if (!stats || stats.error) return;
+
+  document.getElementById('userCount').textContent = stats.userCount;
+
+  const tbody = document.getElementById('logBody');
+  if (!stats.recentLogs.length) {
+    tbody.innerHTML = '<tr><td colspan="4" style="text-align:center;color:var(--sub);">暂无记录</td></tr>';
+    return;
+  }
+  tbody.innerHTML = stats.recentLogs.slice(0, 10).map(log => `
+    <tr>
+      <td><strong>${esc(log.username)}</strong></td>
+      <td><span class="log-badge ${log.action}">${actionLabel(log.action)}</span></td>
+      <td><code style="font-size:11px;">${esc(log.ip)}</code></td>
+      <td>${esc(log.created_at)}</td>
+    </tr>
+  `).join('');
+}
+
+function actionLabel(a) {
+  return { login:'登录', register:'注册', failed:'登录失败', logout:'退出' }[a] || a;
+}
+
+function esc(s) { const d=document.createElement('div'); d.textContent=s; return d.innerHTML; }
+
+// 退出
+document.getElementById('logoutBtn').addEventListener('click', async () => {
+  document.getElementById('logoutBtn').disabled = true;
+  const r = await API.post('/api/logout');
+  window.location.href = '/login';
+});
+
+// 页面加载
+loadDashboard();
+</script>
+</body>
+</html>

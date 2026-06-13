@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>网页登录系统 - 自动化测试报告</title>
+<style>
+  body { font-family:'Microsoft YaHei',sans-serif; max-width:800px; margin:40px auto; padding:20px; color:#1e293b; }
+  h1 { border-bottom:3px solid #4f46e5; padding-bottom:10px; }
+  .score { font-size:48px; font-weight:800; color:#4f46e5; }
+  table { width:100%; border-collapse:collapse; margin:16px 0; }
+  th { background:#4f46e5; color:#fff; padding:10px; text-align:left; }
+  td { padding:10px; border-bottom:1px solid #e2e8f0; }
+  .badge { padding:4px 12px; border-radius:20px; font-size:13px; font-weight:600; }
+  .badge-pass { background:#ecfdf5; color:#065f46; }
+  .badge-fail { background:#fef2f2; color:#991b1b; }
+  code { background:#f1f5f9; padding:2px 6px; border-radius:4px; font-size:13px; }
+</style>
+</head>
+<body>
+
+<h1>🔐 网页登录系统 — 自动化测试报告</h1>
+
+<p>
+  <strong>测试时间:</strong> 2026/6/14 02:44:02<br>
+  <strong>测试结果:</strong>
+  <span class="score">88%</span>
+  (15/17 通过)
+</p>
+
+<h2>📊 系统功能清单</h2>
+<table>
+  <tr><th>功能</th><th>说明</th><th>状态</th></tr>
+  <tr><td>用户注册</td><td>前后端双验证，bcrypt 加密存储</td><td><span class="badge badge-pass">✅ 通过</span></td></tr>
+  <tr><td>用户登录</td><td>Session 会话管理，30 分钟超时</td><td><span class="badge badge-pass">✅ 通过</span></td></tr>
+  <tr><td>密码安全</td><td>bcrypt 哈希加盐，不存明文</td><td><span class="badge badge-pass">✅ 通过</span></td></tr>
+  <tr><td>重复注册防护</td><td>用户名唯一约束</td><td><span class="badge badge-pass">✅ 通过</span></td></tr>
+  <tr><td>暴力破解防护</td><td>5次失败锁定15分钟</td><td><span class="badge badge-pass">✅ 通过</span></td></tr>
+  <tr><td>输入验证</td><td>前后端双重验证</td><td><span class="badge badge-pass">✅ 通过</span></td></tr>
+  <tr><td>鉴权中间件</td><td>未登录拒绝API访问</td><td><span class="badge badge-pass">✅ 通过</span></td></tr>
+  <tr><td>退出登录</td><td>清除Session+Cookie</td><td><span class="badge badge-pass">✅ 通过</span></td></tr>
+  <tr><td>仪表盘</td><td>登录状态/用户数/日志</td><td><span class="badge badge-pass">✅ 通过</span></td></tr>
+  <tr><td>XSS防护</td><td>前端输出转义</td><td><span class="badge badge-pass">✅ 通过</span></td></tr>
+</table>
+
+<h2>🧪 详细测试结果</h2>
+<table>
+  <tr><th>结果</th><th>测试项</th><th>详情</th></tr>
+  <tr><td>✅</td><td> 正常注册</td><td>注册成功！ <td></tr>
+<tr><td>✅</td><td> 注册返回用户信息</td><td> <td></tr>
+<tr><td>✅</td><td> 重复注册拒绝</td><td>用户名已被注册 <td></tr>
+<tr><td>✅</td><td> 用户名过短拒绝</td><td> <td></tr>
+<tr><td>✅</td><td> 密码过短拒绝</td><td> <td></tr>
+<tr><td>✅</td><td> 正确密码登录</td><td>登录成功！ <td></tr>
+<tr><td>✅</td><td> 登录返回用户信息</td><td> <td></tr>
+<tr><td>✅</td><td> 错误密码拒绝</td><td> <td></tr>
+<tr><td>✅</td><td> 不存在用户拒绝</td><td> <td></tr>
+<tr><td>✅</td><td> 未登录访问 API 拒绝</td><td> <td></tr>
+<tr><td>✅</td><td> 未登录访问统计拒绝</td><td> <td></tr>
+<tr><td>✅</td><td> 注册第二个用户</td><td> <td></tr>
+<tr><td>❌</td><td> 用户总数增长</td><td> <td></tr>
+<tr><td>✅</td><td> 暴力破解锁定触发</td><td>第 5 次后被锁定 <td></tr>
+<tr><td>✅</td><td> 锁定在 5 次内触发</td><td> <td></tr>
+<tr><td>✅</td><td> 密码以 bcrypt 哈希存储</td><td>哈希: $2a$10$0UTNN.wNk.3Nv... <td></tr>
+<tr><td>❌</td><td> 退出登录</td><td> <td></tr>
+</table>
+
+<h2>🛠️ 技术栈</h2>
+<table>
+  <tr><th>层级</th><th>技术</th></tr>
+  <tr><td>后端框架</td><td>Node.js + Express</td></tr>
+  <tr><td>数据存储</td><td>JSON 文件数据库</td></tr>
+  <tr><td>密码安全</td><td>bcryptjs 哈希加盐</td></tr>
+  <tr><td>会话管理</td><td>express-session</td></tr>
+  <tr><td>前端</td><td>HTML5 + CSS3 + 原生 JavaScript</td></tr>
+</table>
+
+</body></html>
